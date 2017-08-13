@@ -1,6 +1,7 @@
 ## Contents
 
  - [Overview](#overview)
+ - [Building the regex](#building-the-regex)
  - [Features](#features)
 
 ## Overview
@@ -33,6 +34,19 @@ Some things you'll notice straight off the bat:
  2. We defined the regex by adding [building blocks](Elements) such as `lowercaseLetter()`, and finished by calling `buildRegex()`. `buildRegex()` returns a standard JavaScript [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object, so you can treat it just the same as an object built with the regular syntax.
  3. Matching an element repeatedly is done by passing in a `RegexQuantifier` object: more about those in [Quantifiers](Quantifiers).
  4. The code got a lot longer. That's unavoidable, but a worthwhile trade-off for cleaner, more maintainable code. We're not trying to win a round of [code golf](https://codegolf.stackexchange.com/) here. If you are, then bare regex syntax is definitely the way to go. 😉
+
+## Building the regex
+
+The last step in building your regex is always calling `buildRegex()`. The building-block methods (`text()`, `digit()`, etc.) all return a `RegexBuilder` object so they can be chained, but `buildRegex()` returns a regular JavaScrip [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object. It also resets the `RegexBuilder` object, so if you really want to you can re-use it to build a new regex.
+
+`buildRegex()` takes a single parameter which is either a `RegexOptions` value or an array of `RegexOptions` values. The available values are as follows:
+
+|Value|Description|
+|:---|:---|
+|`RegexOptions.GLOBAL_MATCH`|Makes the regex match all occurrences in a string rather than just the first. This can be especially useful when your regex is going to be passed to [`String.replace()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace).|
+|`RegexOptions.IGNORE_CASE`|Makes the regex case-insensitive. Note that this causes element methods like `uppercaseLetter()` to lose their case sensitivity.|
+|`RegexOptions.MULTI_LINE`|Causes `startOfString()` and `endOfString()` to also match line breaks within a multi-line string.|
+
 
 ## Features
 
