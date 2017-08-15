@@ -43,8 +43,8 @@ The last step in building your regex is always calling `buildRegex()`. The build
 
 |Value|Description|
 |:---|:---|
-|`RegexOptions.GLOBAL_MATCH`|Makes the regex match all occurrences in a string rather than just the first. This can be especially useful when your regex is going to be passed to [`String.replace()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace).|
 |`RegexOptions.IGNORE_CASE`|Makes the regex case-insensitive. Note that this causes element methods like `uppercaseLetter()` to lose their case sensitivity.|
+|`RegexOptions.MATCH_ALL`|Makes the regex match all occurrences in a string rather than just the first. This can be especially useful when your regex is going to be passed to [`String.replace()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace).|
 |`RegexOptions.MULTI_LINE`|Causes `startOfString()` and `endOfString()` to also match line breaks within a multi-line string.|
 
 
