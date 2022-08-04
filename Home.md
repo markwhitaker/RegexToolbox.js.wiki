@@ -37,7 +37,7 @@ Some things you'll notice straight off the bat:
 
 ## Building the regex
 
-The last step in building your regex is always calling `buildRegex()`. The building-block methods (`text()`, `digit()`, etc.) all return a `RegexBuilder` object so they can be chained, but `buildRegex()` returns a regular JavaScrip [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object. It also resets the `RegexBuilder` object, so if you really want to you can re-use it to build a new regex.
+The last step in building your regex is always calling `buildRegex()`. The building-block methods (`text()`, `digit()`, etc.) all return a `RegexBuilder` object so they can be chained, but `buildRegex()` returns a regular JavaScript [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object. It also resets the `RegexBuilder` object, so if you really want to you can re-use it to build a new regex.
 
 `buildRegex()` takes a single parameter which is either a `RegexOptions` value or an array of `RegexOptions` values. The available values are as follows:
 
