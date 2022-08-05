@@ -11,13 +11,13 @@ The core class of _RegexToolbox.JS_ is `RegexBuilder`. `RegexBuilder` makes it e
 For example, say we want to use a regular expression to match people's names in a text file. We'll define a person's name as two words next to each other, both beginning with a capital letter. Here's how we might do it without using `RegexBuilder`:
 
 ````javascript
-var regex = /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/;
+const regex = /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/;
 ````
 
 That's a pretty simple regular expression, but unless you're familiar with the syntax it can still look confusing and be difficult to read, understand and maintain. Here it is again with `RegexBuilder`:
 
 ````javascript
-var regex = new RegexBuilder()
+const regex = new RegexBuilder()
     .wordBoundary()
     .uppercaseLetter()
     .lowercaseLetter(RegexQuantifier.oneOrMore)
