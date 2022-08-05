@@ -6,7 +6,7 @@
 
 ## Overview
 
-The core class of _RegexToolbox.JS_ is `RegexBuilder`. `RegexBuilder` makes it easy to build complicated regular expressions in a way that's more readable to JavaScript developers.
+The core class of RegexToolbox.js is `RegexBuilder`. `RegexBuilder` makes it easy to build complicated regular expressions in a way that's more readable to JavaScript developers.
 
 For example, say we want to use a regular expression to match people's names in a text file. We'll define a person's name as two words next to each other, both beginning with a capital letter. Here's how we might do it without using `RegexBuilder`:
 
