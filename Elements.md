@@ -27,23 +27,28 @@ All elements may be added to a group: see [Groups](Groups) for more details on t
 
 |Method|Matches|Raw regex equivalent|
 |:---|:---|:---|
-|`letter()`|Any letter, uppercase or lowercase|`[a-zA-Z]`|
-|`lowercaseLetter()`|Any lowercase letter|`[a-z]`|
-|`uppercaseLetter()`|Any uppercase letter|`[A-Z]`|
-|`nonLetter()`|Any character that is not a letter (including white space and control characters)|`[^a-zA-Z]`|
-|`digit()`|Any decimal digit (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)|`[0-9]`|
-|`NonDigit()`|Any character that is not a decimal digit (including white space and control characters)|`[^0-9]`|
-|`letterOrDigit()`|Any letter (uppercase or lowercase) or digit|`[a-zA-Z0-9]`|
-|`nonLetterOrDigit()`|Any character that is *not* a letter or digit (including white space and control characters)|`[^a-zA-Z0-9]`|
-|`hexDigit()`|Any hexadecimal digit (uppercase or lowercase letters)|`[a-fA-F0-9]`|
-|`lowercaseHexDigit()`|Any hexadecimal digit (lowercase letters only)|`[a-f0-9]`|
-|`uppercaseHexDigit()`|Any hexadecimal digit (uppercase letters only)|`[A-F0-9]`|
-|`nonHexDigit()`|Any character that is *not* a hexadecimal digit|`[^a-fA-F0-9]`|
 |`anyCharacter()`|Any character at all, including white space and control characters|`.`|
-|`whitespace()`|Any white space character (space, tab, newline or carriage return)|`\s`|
+|`carriageReturn()`|A carriage return character|`\r`|
+|`digit()`|Any decimal digit (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)|`[0-9]`|
+|`hexDigit()`|Any hexadecimal digit (uppercase or lowercase letters)|`[a-fA-F0-9]`|
+|`letter()`|Any Unicode letter, uppercase or lowercase|`\p{L}`|
+|`letterOrDigit()`|Any letter (uppercase or lowercase) or digit|`[\p{L}0-9]`|
+|`lineFeed()`|A line feed character|`\n`|
+|`lowercaseHexDigit()`|Any hexadecimal digit (lowercase letters only)|`[a-f0-9]`|
+|`lowercaseLetter()`|Any lowercase Unicode letter|`\p{Ll}`|
+|`nonDigit()`|Any character that is not a decimal digit (including white space and control characters)|`[^0-9]`|
+|`nonHexDigit()`|Any character that is *not* a hexadecimal digit|`[^a-fA-F0-9]`|
+|`nonLetter()`|Any character that is not a Unicode letter (including white space and control characters)|`\\P{L}`|
+|`nonLetterOrDigit()`|Any character that is *not* a letter or digit (including white space and control characters)|`[^\p{L}0-9]`|
 |`nonWhitespace()`|Any non-white space character (including control characters)|`\S`|
-|`wordCharacter()`|Any letter, decimal digit or underscore|`\w`|
-|`nonWordCharacter()`|Any character that is not a letter, decimal digit or underscore (including white space and control characters)|`\W`|
+|`nonWordCharacter()`|Any character that is not a letter, decimal digit or underscore (including white space and control characters)|`[^\p{L}0-9_]`|
+|`possibleWhitespace()`|Zero or more white space characters|`\s*`|
+|`space()`|A space character|` `|
+|`tab()`|A tab character|`\t`|
+|`uppercaseHexDigit()`|Any hexadecimal digit (uppercase letters only)|`[A-F0-9]`|
+|`uppercaseLetter()`|Any uppercase Unicode letter|`\p{Lu}`|
+|`whitespace()`|Any white space character (space, tab, newline or carriage return)|`\s`|
+|`wordCharacter()`|Any letter, decimal digit or underscore|`[\p{L}0-9_]`|
 
 ## User-defined text matches
 
